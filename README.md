@@ -46,6 +46,7 @@
 
 
 ## Release
+- [2026/12/01] 🚀 We present [Unlimited-SVG](https://github.com/baidu/Unlimited-SVG/), a multimodal model that redraws any image as a structured, editable SVG using just 0.5B activated parameters.
 - [2026/11/16] **Unlimited OCR 2** is now officially available on Baidu AI Cloud, with a web entry at [TextMind](https://console.bce.baidu.com/textmind/application/textParser).
 - [2026/11/02] 📄 The paper of **Unlimited OCR 2** is now available on [arXiv](https://arxiv.org/abs/2610.39308).
 - [2026/10/28] Thanks to the [ms-swift community](https://github.com/modelscope/ms-swift) for supporting training of **Unlimited OCR 2**.
