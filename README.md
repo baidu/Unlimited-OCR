@@ -36,13 +36,14 @@
   </a>
 </div>
 
-<h3 align="center">Pioneering the OCR-3.0 Era: From Long- to Unlimited-Horizon Parsing.</h3>
 
 <div align="center">
 
-<img src="assets/Unlimited-OCR2.png" width="600" alt="Unlimited OCR 2 overview" />
+<img src="assets/unlimited-logo.jpg" width="360" alt="unlimited-logo" />
 
 </div>
+
+<h3 align="center">Welcome the Era of One-shot Long-horizon Parsing.</h3>
 
 
 ## Release
@@ -67,9 +68,6 @@
 * From Long- to Unlimited-Horizon Parsing: Powered by SR-SWA, Unlimited-OCR 2 achieves true, unbounded document parsing within a finite context window—effectively eliminating quadratic attention scaling and memory bottlenecks as documents grow.
 * Ultra-Long Document Parsing SOTA: Achieves state-of-the-art performance across both dozens-of-pages benchmarks (e.g., MPDocBench) and extreme hundred-page benchmarks (e.g., MarathonDocBench).
 
-<div align="center">
-  <img src="assets/leaderboard.png" width="1000" alt="Performance" />
-</div>
 
 ## Inference
 
