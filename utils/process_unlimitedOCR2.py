@@ -256,14 +256,31 @@ def _merge_table_fragments(frags):
     merged = (m.group(0) if m else '<table>') + ''.join(out_rows) + '</table>'
     return merged + ('\n\n' + '\n\n'.join(extra) if extra else '')
 
-def _render_blocks(blocks, groups):
+def _join_text(parts, space_page_breaks):
+    """Join text fragments, optionally separating ASCII letters across pages."""
+    output = []
+    previous = None
+    for block in parts:
+        content = block['content']
+        if (space_page_breaks and previous is not None
+                and previous['page'] != block['page']
+                and re.search(r'[A-Za-z]$', previous['content'])
+                and re.match(r'[A-Za-z]', content)):
+            output.append(' ')
+        output.append(content)
+        previous = block
+    return ''.join(output)
+
+
+def _render_blocks(blocks, groups, *, space_page_breaks=False):
     """Render each group to a Markdown item (figure/table/heading/text)."""
     items = []
     for members in groups:
         head = blocks[members[0]]
         base = head['label'] if head['label'] == '__raw__' else _base_type(head['label'])
-        contents = [blocks[k]['content'] for k in members
-                    if blocks[k]['content'] and blocks[k]['content'].lower() not in NOISE_CONTENT]
+        parts = [blocks[k] for k in members if blocks[k]['content']
+                 and blocks[k]['content'].lower() not in NOISE_CONTENT]
+        contents = [part['content'] for part in parts]
         if base == '__raw__':
             if contents:
                 items.append(contents[0])
@@ -287,7 +304,8 @@ def _render_blocks(blocks, groups):
         if base == 'table':
             items.append(_merge_table_fragments(contents) if len(contents) > 1 else contents[0])
             continue
-        items.append(''.join(contents))       # text family: concatenate, no separator
+        items.append(_join_text(parts, space_page_breaks) if base == 'text'
+                     else ''.join(contents))
     return items
 
 
@@ -329,7 +347,7 @@ def _drop_empty_heads(items):
             if not (it.lstrip().startswith('#') and not it.lstrip().lstrip('#').strip())]
 
 
-def convert(result):
+def convert(result, *, space_page_breaks=False):
     """Unlimited-OCR 2 raw document string -> MarathonDocBench evaluation Markdown."""
     text = (result or '').strip()
     if text.startswith('```markdown'):
@@ -340,7 +358,8 @@ def convert(result):
     blocks = _parse_blocks(text, page_base=1)
     blocks = _merge_adjacent_titles(blocks)
     groups = _build_groups(blocks)
-    items = _drop_empty_heads(_render_blocks(blocks, groups))
+    items = _drop_empty_heads(_render_blocks(
+        blocks, groups, space_page_breaks=space_page_breaks))
     items = _fold_head_ws(items)
     text = '\n\n'.join(items)
 
@@ -359,6 +378,8 @@ def main():
                     help='directory of raw per-document outputs (<doc_id>.txt)')
     ap.add_argument('--out-dir', required=True,
                     help='output directory of <doc_id>.md')
+    ap.add_argument('--space-page-breaks', action='store_true',
+                    help='insert spaces between ASCII letters in cross-page text joins')
     args = ap.parse_args()
 
     os.makedirs(args.out_dir, exist_ok=True)
@@ -370,7 +391,7 @@ def main():
             raw = f.read()
         doc_id = os.path.splitext(name)[0]
         with open(os.path.join(args.out_dir, f'{doc_id}.md'), 'w', encoding='utf-8') as f:
-            f.write(convert(raw))
+            f.write(convert(raw, space_page_breaks=args.space_page_breaks))
         n += 1
     print(f'[process_unlimitedOCR2] converted {n} documents -> {args.out_dir}')
 
