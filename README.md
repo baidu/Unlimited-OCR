@@ -75,6 +75,8 @@
 
 ### Transformers
 
+> On AMD GPUs (ROCm) the Transformers path also works — see [docs/amd-rocm-setup.md](docs/amd-rocm-setup.md) for a verified gfx1151 (Strix Halo) setup and example script.
+
 Tested with Python 3.10, `torch==2.13.0`, `transformers==4.52.1`, `huggingface-hub==0.36.0`, `tokenizers==0.21.4`, on an NVIDIA A800-80GB:
 ```shell
 pip install torch==2.13.0 torchvision pillow transformers==4.52.1 huggingface-hub==0.36.0 \
