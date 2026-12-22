@@ -225,10 +225,14 @@ def _build_groups(blocks):
 
 
 def _row_key(tr_html):
-    txt = re.sub(r'<[^>]+>', ' ', tr_html)
-    txt = ''.join(chr(ord(c) - 0xFEE0) if 0xFF01 <= ord(c) <= 0xFF5E else c for c in txt)
-    ncells = len(re.findall(r'<t[hd]\b', tr_html, re.I))
-    return (ncells, ''.join(txt.split()).lower())
+    """Compare normalized cell text without losing column boundaries."""
+    def normalize(fragment):
+        text = re.sub(r'<[^>]+>', ' ', fragment)
+        text = ''.join(chr(ord(char) - 0xFEE0) if 0xFF01 <= ord(char) <= 0xFF5E else char
+                       for char in text)
+        return ''.join(text.split()).lower()
+
+    return tuple(normalize(part) for part in re.split(r'(?=<t[hd]\b)', tr_html, flags=re.I))
 
 
 def _merge_table_fragments(frags):
