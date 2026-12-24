@@ -1,3 +1,5 @@
+**English** | [简体中文](README.zh-CN.md) | [日本語](README.ja.md)
+
 <p align="center">
   <a href="https://github.com/baidu/Unlimited-SVG"><img src="assets/logo.png" width="34%" align="middle" alt="Baidu | ERNIE" /></a>
   &emsp;
