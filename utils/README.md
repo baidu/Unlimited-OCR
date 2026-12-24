@@ -28,6 +28,14 @@ from process_unlimitedOCR2 import convert
 markdown = convert(raw_output)
 ```
 
+## Readable English exports
+
+Pass `--space-page-breaks` (or `space_page_breaks=True` to `convert`) to
+insert a space when a joined text block ends with an ASCII letter and its
+continuation on another page starts with an ASCII letter. This heuristic
+can also split a word that was broken across pages. Use the default
+converter options for benchmark reproduction.
+
 ## Benchmark reproduction
 
 To reproduce our MPDocBench / MarathonDocBench setup, run `../infer.py` against the SGLang server described in the [main README](../README.md#sglang), then post-process its raw outputs. `infer.py` needs the same `sglang` package as the server, because it imports `DeepseekOCRNoRepeatNGramLogitProcessor`.
