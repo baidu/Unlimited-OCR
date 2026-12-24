@@ -1,8 +1,8 @@
-<div align="center">
-
-<img src="assets/logo.png" width="40%" alt="Baidu Inc." />
-
-</div>
+<p align="center">
+  <a href="https://github.com/baidu/Unlimited-SVG"><img src="assets/logo.png" width="34%" align="middle" alt="Baidu | ERNIE" /></a>
+  &emsp;
+  <a href="https://unlimited-svg.github.io/#case-gallery"><img src="assets/unlimited-logo.jpg" width="13%" align="middle" alt="Unlimited SVG" /></a>
+</p>
 
 <hr>
 
@@ -37,11 +37,7 @@
 </div>
 
 
-<div align="center">
 
-<img src="assets/unlimited-logo.jpg" width="360" alt="unlimited-logo" />
-
-</div>
 
 <h3 align="center">Welcome the Era of One-shot Long-horizon Parsing.</h3>
 
