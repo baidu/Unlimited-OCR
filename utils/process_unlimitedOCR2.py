@@ -236,10 +236,11 @@ def _merge_table_fragments(frags):
     frags = [f for f in frags if f and f.strip()]
     if len(frags) <= 1:
         return frags[0] if frags else ''
-    base_rows = TR_RE.findall(frags[0])
-    if not base_rows:
+    out_rows = TR_RE.findall(frags[0])
+    if not out_rows:
         return '\n\n'.join(frags)
-    out_rows, base_keys, extra = list(base_rows), [_row_key(r) for r in base_rows], []
+    base_keys = [_row_key(r) for r in out_rows[:MAX_HEADER_ROWS]]
+    extra = []
     for frag in frags[1:]:
         rows = TR_RE.findall(frag)
         if not rows:
